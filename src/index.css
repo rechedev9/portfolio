@@ -142,7 +142,7 @@ body {
     letter-spacing: -0.05em;
   }
 
-  /* A hairline beside the ClipHub facts. Settled it is full height; with scroll timelines it draws down as the facts arrive. */
+  /* A hairline beside the flagship facts. Settled it is full height; with scroll timelines it draws down as the facts arrive. */
   .facts-rule {
     position: absolute;
     inset-block: 0.25rem;
@@ -153,7 +153,7 @@ body {
   }
 }
 
-/* The ClipHub link in the log lands late in the pin, where every fact is lit. */
+/* The flagship link in the log lands late in the pin, where every fact is lit. */
 .peak-anchor {
   position: absolute;
   top: calc((var(--sc-span) - 1) * 97vh);
@@ -261,7 +261,7 @@ body {
   }
 }
 
-/* Page-local scroll: the statement's weight moves from the agents' sentence to his, and a rule draws beside the ClipHub facts. */
+/* Page-local scroll: the statement's weight moves from the agents' sentence to his, and a rule draws beside the flagship facts. */
 @supports (animation-timeline: scroll()) {
   .statement-agents {
     opacity: 1;

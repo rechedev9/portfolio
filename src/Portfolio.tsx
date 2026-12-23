@@ -245,7 +245,7 @@ export function Portfolio(): ReactElement {
                 <div>
                   <h1 className="font-semibold tracking-tight">{PROFILE.name}</h1>
                   <p className="text-neutral-ink">
-                    {PROFILE.title} · {PROFILE.location}
+                    {PROFILE.title} · {PROFILE.location} · {PROFILE.mobility}
                   </p>
                 </div>
                 <button
@@ -346,14 +346,14 @@ export function Portfolio(): ReactElement {
                   >
                     <div className="lg:col-span-5">
                       <h3 className="flagship-name font-semibold">{FLAGSHIP.name}</h3>
-                      <p className="mt-3 text-neutral-ink">{FLAGSHIP.kind}</p>
+                      <p className="mt-5 text-neutral-ink">{FLAGSHIP.kind}</p>
                       <p className="mt-5 max-w-md text-pretty">{FLAGSHIP.pitch}</p>
                       <dl className="mt-6 flex gap-10">
                         {FLAGSHIP_FIGURES.map((figure) => (
                           <div key={figure.label} className="flex flex-col-reverse">
                             <dt className="text-neutral-ink">{figure.label}</dt>
                             <dd className="text-3xl leading-tight font-semibold tracking-tight tabular-nums">
-                              {figure.value}+
+                              {figure.value}
                             </dd>
                           </div>
                         ))}
@@ -448,7 +448,7 @@ export function Portfolio(): ReactElement {
                 <InView stagger={70}>
                   <ShipRecord />
                   <p className="mt-14 max-w-[36rem] text-[clamp(1.375rem,2vw+0.875rem,2rem)] leading-[1.15] font-semibold tracking-tight text-balance">
-                    Open to applied AI and forward deployed engineering roles, remote from {PROFILE.location}. Write to{' '}
+                    Open to applied AI and forward deployed engineering roles, remote or on site. {PROFILE.mobility}. Write to{' '}
                     <a href={`mailto:${CONTACT.email}`} className={`decoration-1 underline-offset-[0.2em] ${LINK}`}>
                       {CONTACT.email}
                     </a>

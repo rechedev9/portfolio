@@ -64,7 +64,10 @@ async function main() {
   for (const t of [
     'Luis Reche',
     'Applied AI Engineer',
-    'I decide what to build and answer for what ships.',
+    'official MCP TypeScript SDK',
+    'MCP gateway',
+    'open to relocating',
+    'Berrus',
     'ClipHub',
     'SocialPro',
     '100+ users',
@@ -73,7 +76,6 @@ async function main() {
     'month-end commission payments',
     'Palma, Spain',
     'Google Cloud',
-    'overclocked their hardware',
     '82 MB PDF to a 16-page reader',
     'Piroboom',
   ]) {
@@ -82,8 +84,8 @@ async function main() {
   }
 
   const banned = await page.evaluate(() => document.body.innerText);
-  if (!/Applied AI Product Engineer|Backend Engineer|Full Stack Engineer|TickCut|Shenron|\/workflow|Berrus|human in the loop/i.test(banned)) ok('no stale titles or removed items');
-  else fail('no stale titles or removed items', 'found a retired title, TickCut, Shenron, /workflow, Berrus or the old headline');
+  if (!/Applied AI Product Engineer|Backend Engineer|Full Stack Engineer|TickCut|Shenron|\/workflow|overclock|human in the loop/i.test(banned)) ok('no stale titles or removed items');
+  else fail('no stale titles or removed items', 'found a retired title, TickCut, Shenron, /workflow, the hardware work or the old headline');
 
   const images = await loadImages(page);
   if (images.length === 0) ok('no screenshots on the page');

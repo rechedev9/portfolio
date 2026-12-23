@@ -10,6 +10,7 @@ export type Profile = {
   readonly statement: { readonly lead: string; readonly mine: string };
   readonly subhead: string;
   readonly location: string;
+  readonly mobility: string;
   readonly site: string;
   readonly languages: readonly string[];
 };
@@ -72,8 +73,9 @@ export const PROFILE: Profile = {
     mine: 'I ship the AI system that solves it and keep it running.',
   },
   subhead:
-    'Since 2021 I have taken products from a customer’s problem to production: LLM features, web, mobile, desktop, backend and infrastructure. Coding agents do most of the typing; I design the system, review every change and own what ships.',
+    'I connect AI agents to the systems a company already runs, limit what they can do and make them wait for a person when it matters. I have three fixes merged in the official MCP TypeScript SDK, and I spent ten years as a pharmacist before moving to software full time.',
   location: 'Palma, Spain',
+  mobility: 'EU citizen, open to relocating',
   site: 'luisreche.dev',
   languages: ['Spanish (native)', 'Catalan (native)', 'English (advanced)'],
 };
@@ -89,29 +91,61 @@ export const CONTACT = {
 } as const;
 
 export const FLAGSHIP: Project = {
-  id: 'cliphub',
-  ship: 'cliphub',
-  name: 'ClipHub',
-  kind: 'Own product · Windows desktop',
+  id: 'mcp-gateway',
+  ship: 'mcp-gateway',
+  name: 'MCP gateway',
+  kind: 'Client · SocialPro',
   pitch:
-    'A Windows app that turns a Counter-Strike 2 demo into an edited video of the player’s best plays. It is my own product, and I share it with SocialPro.',
+    'Connects Claude, ChatGPT and coding agents to the CRM of a gaming and esports agency, so its team can look things up and prepare work from a chat.',
   points: [
-    'Replaced manual recording and editing with one flow: the player loads a demo and gets the video.',
-    'Shipped 130+ releases through in-app updates. The app also clips streams and follows FACEIT players.',
-    'Ran the whole pipeline on the player’s PC, so making a video uploads nothing.',
+    'People sign in with OAuth 2.1 and two-factor, and the agent sees only what their CRM role allows.',
+    'Changes are previewed and confirmed. New deals, contracts and invoice drafts wait for a person’s approval in the CRM, which no model can give.',
+    'An administrator can cut off a person, a token or a client, and it takes effect on the next request.',
   ],
-  links: [
-    { label: 'Releases', href: 'https://github.com/rechedev9/cliphub/releases' },
-    { label: 'Source', href: 'https://github.com/rechedev9/cliphub' },
-  ],
+  links: [{ label: 'SocialPro', href: 'https://socialpro.es' }],
 };
 
 export const FLAGSHIP_FIGURES = [
-  { value: 130, label: 'releases' },
-  { value: 100, label: 'users' },
+  { value: 5, label: 'CRM areas' },
+  { value: 2, label: 'approval levels' },
 ] as const;
 
 export const PROJECTS: readonly Project[] = [
+  {
+    id: 'open-source',
+    ship: 'mcp-sdk',
+    name: 'MCP TypeScript SDK',
+    kind: 'Open source · merged fixes',
+    pitch:
+      'Three fixes merged in the official TypeScript SDK of the Model Context Protocol, the standard that connects agents to tools.',
+    points: [
+      'The server now passes the negotiated protocol version to the transport, client metadata URLs fail fast at construction, and spec types get compile-time parity checks.',
+      'Also merged: a fix in advancedfx (HLAE), the Counter-Strike 2 recording tool, so its Source 2 hooks survive game updates.',
+    ],
+    links: [
+      { label: 'MCP SDK #1660', href: 'https://github.com/modelcontextprotocol/typescript-sdk/pull/1660' },
+      { label: 'MCP SDK #1653', href: 'https://github.com/modelcontextprotocol/typescript-sdk/pull/1653' },
+      { label: 'MCP SDK #1652', href: 'https://github.com/modelcontextprotocol/typescript-sdk/pull/1652' },
+      { label: 'advancedfx #1194', href: 'https://github.com/advancedfx/advancedfx/pull/1194' },
+    ],
+  },
+  {
+    id: 'cliphub',
+    ship: 'cliphub',
+    name: 'ClipHub',
+    kind: 'Own product · Windows desktop',
+    pitch:
+      'A Windows app that turns a Counter-Strike 2 demo into an edited video of the player’s best plays. It is my own product, and I share it with SocialPro.',
+    points: [
+      'Its MCP server lets Claude or ChatGPT run the app from a chat, and asks for approval before long renders and anything that cannot be undone.',
+      'Shipped 130+ releases to 100+ users through in-app updates.',
+      'The whole pipeline runs on the player’s PC, so making a video uploads nothing.',
+    ],
+    links: [
+      { label: 'Live site', href: 'https://cliphub.rechedev.cloud/' },
+      { label: 'Source', href: 'https://github.com/rechedev9/cliphub' },
+    ],
+  },
   {
     id: 'gravity-room',
     ship: 'gravity-room',
@@ -127,6 +161,16 @@ export const PROJECTS: readonly Project[] = [
       { label: 'Live site', href: 'https://gravityroom.app' },
       { label: 'Source', href: 'https://github.com/rechedev9/gravity-room' },
     ],
+  },
+  {
+    id: 'socialpro',
+    name: 'SocialPro',
+    kind: 'Client · gaming and esports agency',
+    pitch: 'The public website, the brand portal and the first internal CRM of a gaming and esports agency.',
+    points: [
+      'After the launch and the SEO work, monthly Google impressions went from 155 to 18,700 and clicks from 16 to 285 between April and September 2026.',
+    ],
+    links: [{ label: 'Live site', href: 'https://socialpro.es' }],
   },
   {
     id: 'piroboom',
@@ -145,31 +189,14 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
-    id: 'socialpro',
-    name: 'SocialPro',
-    kind: 'Client · gaming and esports agency',
-    pitch: 'The public website, the brand portal and the first internal CRM of a gaming and esports agency.',
+    id: 'berrus',
+    name: 'Berrus',
+    kind: 'Client · browser game',
+    pitch: 'A browser role-playing game. I worked for its team as a freelance engineer.',
     points: [
-      'After the launch and the SEO work, monthly Google impressions went from 155 to 18,700 and clicks from 16 to 285 between April and September 2026.',
+      'Built the service that sends the game’s notifications to Discord and the Windows desktop client, and optimised the database queries and connections.',
     ],
-    links: [{ label: 'Live site', href: 'https://socialpro.es' }],
-  },
-  {
-    id: 'open-source',
-    name: 'Open source',
-    kind: 'Merged contributions',
-    pitch:
-      'Fixes merged in the official Model Context Protocol TypeScript SDK and in advancedfx (HLAE), the Counter-Strike 2 recording tool.',
-    points: [
-      'MCP SDK: the server now passes the negotiated protocol version to the transport, client metadata URLs fail fast at construction, and spec types get compile-time parity checks.',
-      'advancedfx: the Source 2 hooks survive Counter-Strike 2 updates.',
-    ],
-    links: [
-      { label: 'MCP SDK #1660', href: 'https://github.com/modelcontextprotocol/typescript-sdk/pull/1660' },
-      { label: 'MCP SDK #1653', href: 'https://github.com/modelcontextprotocol/typescript-sdk/pull/1653' },
-      { label: 'MCP SDK #1652', href: 'https://github.com/modelcontextprotocol/typescript-sdk/pull/1652' },
-      { label: 'advancedfx #1194', href: 'https://github.com/advancedfx/advancedfx/pull/1194' },
-    ],
+    links: [{ label: 'Live site', href: 'https://berrus.app' }],
   },
   {
     id: 'honey-encryption-proxy',
@@ -218,16 +245,19 @@ export const EXPERIENCE: readonly Job[] = [
     description: 'Gaming and esports agency that connects creators with brands.',
     highlights: [
       {
+        text: 'Built the MCP gateway that connects Claude, ChatGPT and coding agents to the agency’s CRM, with OAuth 2.1, two-factor, permissions by role and human approval for sensitive changes.',
+      },
+      {
+        text: 'Built the agency’s internal agent platform on top of the CRM: agents work from CRM data under per-run budgets and risk-based policies, redact what they store and wait for a person’s approval before any action with external effects.',
+        ship: 'agents',
+      },
+      {
         text: 'Built and launched socialpro.es and did its SEO. Monthly Google impressions went from 155 to 18,700 and clicks from 16 to 285 between April and September 2026.',
         ship: 'socialpro',
       },
       {
         text: 'Built the brand portal and the first CRM of the agency, as its whole product team.',
         ship: 'portal',
-      },
-      {
-        text: 'Built the agency’s internal agent platform on top of the CRM: agents work from CRM data under per-run budgets and risk-based policies, redact what they store and wait for a person’s approval before any action with external effects.',
-        ship: 'agents',
       },
       {
         text: 'Delivered the complete website of Pirotecnia Elche, a fireworks shop and client of the agency, from design to deployment.',
@@ -240,14 +270,11 @@ export const EXPERIENCE: readonly Job[] = [
     company: 'RecheDev',
     url: 'https://rechedev.cloud',
     period: '2021 to present',
-    description: 'My one-person product practice.',
+    description: 'My one-person product practice, alongside the pharmacy until September 2025.',
     highlights: [
       { text: 'Took my own and client products from the first conversation to production.' },
       {
         text: 'Created ClipHub and Gravity Room, my own products. ClipHub has 100+ users after 130+ releases.',
-      },
-      {
-        text: 'Tuned PCs for competitive players to lower latency, overclocked their hardware and built custom machines.',
       },
     ],
   },
@@ -255,7 +282,8 @@ export const EXPERIENCE: readonly Job[] = [
     id: 'pharmacist',
     title: 'Pharmacist',
     company: 'Farmacia Portals, Mallorca',
-    period: '10 years',
+    period: '10 years, to Sep 2025',
+    description: 'Ten years working face to face with customers.',
     highlights: [
       { text: 'Decided which products to bring in and when, and how to sell them to different customer profiles.' },
       {
@@ -267,17 +295,14 @@ export const EXPERIENCE: readonly Job[] = [
 
 export const SKILLS: readonly SkillGroup[] = [
   {
-    category: 'Product',
-    items: ['Product scoping', 'UX and interface design', 'SEO', 'Release management'],
-  },
-  {
     category: 'AI and agents',
     items: [
+      'MCP servers and gateways',
+      'OAuth 2.1',
       'LLM agents with tool use',
       'Human approval gates',
       'Prompt injection defence',
       'Cost budgets',
-      'MCP servers',
       'Claude Code',
       'Codex',
       'Multi-agent workflows',
@@ -301,8 +326,8 @@ export const SKILLS: readonly SkillGroup[] = [
     items: ['Docker', 'GCP', 'Terraform', 'Vercel', 'GitHub Actions'],
   },
   {
-    category: 'Hardware',
-    items: ['PC builds', 'Overclocking', 'Latency tuning'],
+    category: 'Product',
+    items: ['Product scoping', 'UX and interface design', 'SEO', 'Release management'],
   },
 ];
 
@@ -324,9 +349,11 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
 // In page order: each line is stamped when the reader passes the element that carries its id.
 export const SHIP_LOG: readonly ShipLine[] = [
   { id: 'commissions', label: 'Commission payments app', detail: 'Internal tool, 2026' },
+  { id: 'agents', label: 'Agent platform', detail: 'Approval-gated CRM agents' },
   { id: 'socialpro', label: 'socialpro.es', detail: '155 to 18,700 impressions a month' },
   { id: 'portal', label: 'Brand portal and CRM', detail: 'For SocialPro' },
-  { id: 'agents', label: 'Agent platform', detail: 'Approval-gated CRM agents' },
+  { id: 'mcp-gateway', label: 'MCP gateway', detail: 'Claude and ChatGPT in a CRM' },
+  { id: 'mcp-sdk', label: 'MCP TypeScript SDK', detail: '3 merged fixes' },
   { id: 'cliphub', label: 'ClipHub', detail: '130+ releases, 100+ users' },
   { id: 'gravity-room', label: 'Gravity Room', detail: '18 programs, web and mobile' },
   { id: 'piroboom', label: 'Piroboom', detail: '82 MB PDF to a 16-page reader' },

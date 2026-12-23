@@ -1,33 +1,33 @@
 # Luis Reche
 
-> Applied AI Engineer in Palma, Spain, open to applied AI and forward deployed engineering roles. Customers bring the problem; I ship the AI system that solves it and keep it running. Coding agents such as Claude Code and Codex do most of the typing; I design the system, review every change and own what ships. Since 2021 I have taken products from a customer's problem to production: web, mobile, desktop, backend and infrastructure.
+> Applied AI Engineer in Palma, Spain, EU citizen, open to relocating and to applied AI, AI engineering and forward deployed engineering roles. I connect AI agents to the systems a company already runs, limit what they can do and make them wait for a person when it matters. Coding agents such as Claude Code and Codex do most of the typing; I design the system, review every change and own what ships. Since 2021 I have taken products from a customer's problem to production: web, mobile, desktop, backend and infrastructure.
 
 ## Experience
 
 - Applied AI Software Engineer at Agentero, Apr 2026 to present. Built, end to end, an internal app that uses an LLM to partly automate month-end commission payments. Maintained and extended the marketplace where independent insurance agents reach carriers, across the Go backend on Google Cloud and the Next.js interface.
-- Freelance Applied AI Engineer for SocialPro, 2025 to present. Built and launched socialpro.es and did its SEO: monthly Google impressions went from 155 to 18,700 and clicks from 16 to 285 between April and September 2026. Built the brand portal and the first CRM of the agency, and the agency's internal agent platform on top of the CRM: agents work from CRM data under per-run budgets and risk-based policies, redact what they store and wait for a person's approval before any action with external effects. Delivered the complete website of Pirotecnia Elche, a client of the agency.
-- Freelance Applied AI Engineer at RecheDev, 2021 to present. Took my own and client products from the first conversation to production. Created ClipHub and Gravity Room. Tuned PCs for competitive players, overclocked their hardware and built custom machines.
-- Pharmacist at Farmacia Portals, Mallorca, 10 years. Decided which products to bring in and how to sell them, managed the database behind multi-warehouse stock and planned purchasing from stock and sales statistics.
+- Freelance Applied AI Engineer for SocialPro, 2025 to present. Built the MCP gateway that connects Claude, ChatGPT and coding agents to the agency's CRM, with OAuth 2.1, two-factor, permissions by role and human approval for sensitive changes. Built and launched socialpro.es and did its SEO: monthly Google impressions went from 155 to 18,700 and clicks from 16 to 285 between April and September 2026. Built the brand portal and the first CRM of the agency, and the agency's internal agent platform on top of the CRM: agents work from CRM data under per-run budgets and risk-based policies, redact what they store and wait for a person's approval before any action with external effects. Delivered the complete website of Pirotecnia Elche, a client of the agency.
+- Freelance Applied AI Engineer at RecheDev, 2021 to present, alongside the pharmacy until September 2025. Took my own and client products from the first conversation to production. Created ClipHub and Gravity Room.
+- Pharmacist at Farmacia Portals, Mallorca, 10 years, to September 2025. Decided which products to bring in and how to sell them, managed the database behind multi-warehouse stock and planned purchasing from stock and sales statistics.
 
 ## Projects
 
-- [ClipHub](https://github.com/rechedev9/cliphub): my own Windows app that turns a Counter-Strike 2 demo into an edited video of the player's best plays. 130+ releases, 100+ users. Shared with SocialPro.
+- Open source: fixes merged in the official Model Context Protocol TypeScript SDK ([#1660](https://github.com/modelcontextprotocol/typescript-sdk/pull/1660), [#1653](https://github.com/modelcontextprotocol/typescript-sdk/pull/1653), [#1652](https://github.com/modelcontextprotocol/typescript-sdk/pull/1652)) and in advancedfx, the Counter-Strike 2 recording tool ([#1194](https://github.com/advancedfx/advancedfx/pull/1194)).
+- [ClipHub](https://cliphub.rechedev.cloud/): my own Windows app that turns a Counter-Strike 2 demo into an edited video of the player's best plays. 130+ releases, 100+ users. Its MCP server lets Claude or ChatGPT run it from a chat, with approval before anything that cannot be undone. Shared with SocialPro.
 - [Gravity Room](https://gravityroom.app): my own free, open source strength training app for web and mobile. 18 programs, with the weights, sets and reps of every session calculated.
 - [Piroboom](https://pirotecniaelche.es): the complete website of Pirotecnia Elche, a fireworks shop in Elche. Its 82 MB PDF catalogue is now a 16-page online reader with search and zoom.
 - [SocialPro](https://socialpro.es): the public website, the brand portal and the first internal CRM of a gaming and esports agency.
-- Open source: fixes merged in the official Model Context Protocol TypeScript SDK ([#1660](https://github.com/modelcontextprotocol/typescript-sdk/pull/1660), [#1653](https://github.com/modelcontextprotocol/typescript-sdk/pull/1653), [#1652](https://github.com/modelcontextprotocol/typescript-sdk/pull/1652)) and in advancedfx, the Counter-Strike 2 recording tool ([#1194](https://github.com/advancedfx/advancedfx/pull/1194)).
+- [Berrus](https://berrus.app): a browser role-playing game. Freelance work for its team: the Discord notification service, the Windows desktop client and database optimisation.
 - [Honey Encryption Proxy](https://github.com/rechedev9/honey-encryption-proxy): a local proxy for Claude Code that swaps proprietary names in a prompt's code for stand-ins and restores them in the reply.
 - [riskforge](https://github.com/rechedev9/riskforge): an insurance quote gateway that asks several carriers for a price in parallel. A study project.
 
 ## Stack
 
-- Product: Product scoping, UX and interface design, SEO, Release management
-- AI and agents: LLM agents with tool use, Human approval gates, Prompt injection defence, Cost budgets, MCP servers, Claude Code, Codex, Multi-agent workflows, Review of agent output
+- AI and agents: MCP servers and gateways, OAuth 2.1, LLM agents with tool use, Human approval gates, Prompt injection defence, Cost budgets, Claude Code, Codex, Multi-agent workflows, Review of agent output
 - Backend: Go, Bun, Elysia, PostgreSQL, Drizzle, SQLite
 - Web: TypeScript, React, Next.js, TanStack, Astro, Tailwind CSS
 - Mobile and desktop: Expo, React Native, Electron, Rust core with UniFFI
 - Infrastructure: Docker, GCP, Terraform, Vercel, GitHub Actions
-- Hardware: PC builds, Overclocking, Latency tuning
+- Product: Product scoping, UX and interface design, SEO, Release management
 
 ## Education and languages
 
