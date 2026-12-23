@@ -9,7 +9,9 @@ This week Google DeepMind [published a security agent](https://deepmind.google/b
 
 I care most about "ask". It is the verdict I had to build for ClipHub, my Windows app that turns a Counter-Strike 2 demo into an edited video. Its MCP server lets Claude or ChatGPT run the app from a chat, and some of what it can do takes over your PC for minutes or deletes files for good.
 
-> **LUIS:** una o dos frases tuyas. ¿Qué te hizo ver que hacía falta pedir permiso? Si un agente te lanzó algo que no querías, cuéntalo aquí.
+I built that server to speed up my own work, and I wanted the process to stay as deterministic as possible. ClipHub has a lot of tools for making videos. Left alone, a model just starts making them. Sometimes the result is not quite what you wanted, and you have lost the time it took.
+
+So I prefer that the person says what they want first: a long video or a Short, and what it should have. At the very least, they should confirm before it starts.
 
 ## Decide which actions deserve a question
 
