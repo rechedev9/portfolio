@@ -12,6 +12,12 @@ One scroll-driven page on a flat cream background: a title page with the stateme
 - Tailwind CSS v4
 - React Router
 
+## Blog
+
+Each post is a Markdown file in `content/blog/`, and its file name is the URL. The front matter takes `title`, `description`, `date` (YYYY-MM-DD) and `draft`. `blog-plugin.ts` turns the posts into plain HTML under `/blog/` at build time and adds the published ones to the sitemap and `llms.txt`.
+
+A post with `draft: true` shows in `npm run dev`, in Vercel previews and with `BLOG_DRAFTS=1 npm run build`, never in production. The build fails if a published post still has a `**LUIS:**` note. The Blog link on the home page appears with the first published post.
+
 ## Commands
 
 ```bash
