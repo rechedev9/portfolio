@@ -4,6 +4,7 @@ import { createServer, defineConfig } from 'vite'
 import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { blog, draftsInBuild, loadPosts } from './blog-plugin'
 
 const ROOT = '<div id="root"></div>'
 
@@ -68,5 +69,6 @@ function prerenderHome(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), prerenderHome()],
+  define: { __BLOG_LIVE__: JSON.stringify(loadPosts(draftsInBuild()).length > 0) },
+  plugins: [react(), tailwindcss(), prerenderHome(), blog()],
 })

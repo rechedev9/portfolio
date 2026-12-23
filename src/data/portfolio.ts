@@ -53,7 +53,7 @@ export type Education = {
 };
 
 export type SocialLink = {
-  readonly id: 'github' | 'linkedin' | 'email' | 'cv';
+  readonly id: 'github' | 'linkedin' | 'email' | 'cv' | 'blog';
   readonly label: string;
   readonly href: string;
 };
@@ -344,6 +344,8 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
   { id: 'linkedin', label: 'LinkedIn', href: CONTACT.linkedin },
   { id: 'github', label: 'GitHub', href: CONTACT.github },
   { id: 'cv', label: 'CV', href: CONTACT.cvPage },
+  // The link appears with the first published post.
+  ...(__BLOG_LIVE__ ? [{ id: 'blog', label: 'Blog', href: '/blog/' } as const] : []),
 ];
 
 // In page order: each line is stamped when the reader passes the element that carries its id.
