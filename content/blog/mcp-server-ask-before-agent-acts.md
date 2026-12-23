@@ -2,7 +2,6 @@
 title: How to make an MCP server ask before an agent acts
 description: The approval step I built into ClipHub's MCP server, why the model should not answer for the user, and the clients where it is still weaker than I want.
 date: 2026-12-23
-draft: true
 ---
 
 This week Google DeepMind [published a security agent](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) that checks what another agent is about to do before it does it. Each action ends in one of three verdicts: allow, ask or deny. Most of those decisions are made in ordinary code, and a model is called only for specific checks.
