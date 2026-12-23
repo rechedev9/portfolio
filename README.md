@@ -28,6 +28,10 @@ npm run typecheck
 npm run lint
 ```
 
+## Analytics
+
+Umami is optional. Copy `.env.example` to `.env` and set both `VITE_UMAMI_WEBSITE_ID` and `VITE_UMAMI_SCRIPT_URL` from the Umami dashboard Tracking code. The deferred tracker is injected only when both variables are non-empty, so local development without them makes no analytics requests.
+
 ## Content
 
 - CV source: `public/cv/index.html`. It is served as a web page at `/cv/` and printed to two A4 pages with headless Chrome into both PDF paths below. Its screen styles sit in `@media screen`, so they do not reach the PDF
