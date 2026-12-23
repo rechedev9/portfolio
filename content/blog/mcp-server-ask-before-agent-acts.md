@@ -59,8 +59,10 @@ Some of that text comes from strangers. Players choose their own names, and a na
 
 Not every client supports elicitation. For those, the server hands out a code that works once and expires after 10 minutes, and the tool description tells the model to ask the user before sending it back. The model cannot invent a code, but it can use the one it was given without asking anyone. In those clients, the last step still depends on the model behaving.
 
-There are also two switches that approve renders and deletions of videos automatically. They are off by default, and no tool can change them. Only the person can, inside the app.
+## Where I draw the line
 
-> **LUIS:** tu opinión, que es lo que hace que el artículo sea tuyo. ¿Dejarías que un sistema automático apruebe en tu lugar, como hace DeepMind con casi todo, o hay acciones que siempre deben pasar por una persona? ¿Qué haces en el gateway de SocialPro?
+I would give the agent a lot of freedom with most actions. Starting a render, making the cuts and producing the video are mechanical work, and none of it needs a human decision. What I want to keep is the decision before that: which video, how long and with what in it.
+
+ClipHub can work that way. By default it asks before each render. Once you trust the process, you can turn on a switch that lets renders start without asking, and there is a separate one for deleting videos and captures. Both are off at first, and no tool can change them. Only the person can, inside the app.
 
 The code is public: [approval.go](https://github.com/rechedev9/cliphub/blob/main/cmd/zv-mcp/approval.go) has the whole approval step, and the [server docs](https://github.com/rechedev9/cliphub/blob/main/docs/studio-mcp.md#approval) list every tool that asks.
