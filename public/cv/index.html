@@ -58,6 +58,13 @@
       .side { text-align: right; white-space: nowrap; }
       ul { margin: 0; padding-left: 4mm; }
 
+      /* Slightly tighter than the screen, so the CV keeps to two pages. */
+      @media print {
+        body { font-size: 10.6pt; line-height: 1.15; }
+        header { padding: 8mm 12mm; }
+        h2 { margin-top: 5.2mm; }
+      }
+
       /* Everything below is for the screen. Print ignores it, so the PDF comes out of this same file unchanged. */
       .toolbar { display: none; }
 
@@ -181,7 +188,7 @@
       <h2>Profile</h2>
       <p>
         <strong>Customers bring the problem. I ship the AI system that solves it and keep it running.</strong>
-        I connect AI agents to the systems a company already runs, limit what they can do and make them wait for a person when it matters. I have three fixes merged in the official MCP TypeScript SDK. Coding agents such as Claude Code and Codex do most of the typing; I design the system, review every change and own what ships. I built software alongside ten years as a pharmacist, from 2021, before moving to it full time.
+        I connect AI agents to the systems a company already runs, limit what they can do and make them wait for a person when it matters. I have three fixes merged in the official MCP TypeScript SDK. Coding agents such as Claude Code and Codex do most of the typing; I design the system, review every change and own what ships. I also spent ten years as a pharmacist, working face to face with customers, and built software alongside it from 2021 before moving to it full time.
       </p>
 
       <h2>Professional Experience</h2>
@@ -226,6 +233,7 @@
         <div>
           <h3>Pharmacist, Farmacia Portals</h3>
           <ul>
+            <li>Served customers with health problems face to face, often in difficult situations, and handled the whole sales process. Each customer was a different context, so I switched context constantly.</li>
             <li>Decided which products to bring in and when, and how to sell them to different customer profiles.</li>
             <li>Managed the database behind multi-warehouse stock and planned purchasing from stock and sales statistics.</li>
           </ul>

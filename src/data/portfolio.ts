@@ -285,6 +285,9 @@ export const EXPERIENCE: readonly Job[] = [
     period: '10 years, to Sep 2025',
     description: 'Ten years working face to face with customers.',
     highlights: [
+      {
+        text: 'Served customers with health problems face to face, often in difficult situations, and handled the whole sales process. Each customer was a different context, so I switched context constantly.',
+      },
       { text: 'Decided which products to bring in and when, and how to sell them to different customer profiles.' },
       {
         text: 'Managed the database behind multi-warehouse stock and planned purchasing from stock and sales statistics.',
