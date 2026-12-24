@@ -53,6 +53,9 @@
         break-inside: avoid;
       }
       h2 + .entry { margin-top: 0; }
+      /* The date shares the title's line, so programs that read the PDF as text keep it with its job. */
+      .entry:has(> .title) { display: block; }
+      .title { display: flex; align-items: baseline; justify-content: space-between; gap: 6mm; }
       h3 { margin: 0; font-size: inherit; }
       h3 svg { width: 7.5pt; height: 7.5pt; margin-left: 0.6mm; }
       .side { text-align: right; white-space: nowrap; }
@@ -138,6 +141,7 @@
         main { padding: 0 16px; }
         h2 { margin: 28px 0 10px; font-size: 20px; }
         .entry { display: flex; flex-direction: column; margin-top: 16px; }
+        .title { flex-direction: column; align-items: flex-start; gap: 0; }
         .side { display: flex; flex-wrap: wrap; gap: 0 12px; order: -1; margin-bottom: 2px; color: #55544e; font-size: 13px; text-align: left; }
         ul { padding-left: 16px; }
         li + li { margin-top: 4px; }
@@ -193,121 +197,121 @@
 
       <h2>Professional Experience</h2>
       <div class="entry">
-        <div>
+        <div class="title">
           <h3>Applied AI Software Engineer, <a href="https://www.agentero.com">Agentero<svg><use href="#i-ext" /></svg></a></h3>
-          <ul>
-            <li>Built, end to end, an internal app that uses an LLM to partly automate month-end commission payments, a critical process for a US network of independent insurance agents.</li>
-            <li>Maintained and extended the marketplace where those agents reach insurance carriers, across the Go backend on Google Cloud and the Next.js interface.</li>
-          </ul>
+          <div class="side">Apr 2026 - Ongoing · Remote</div>
         </div>
-        <div class="side">Apr 2026 - Ongoing<br />Remote</div>
+        <ul>
+          <li>Built, end to end, an internal app that uses an LLM to partly automate month-end commission payments, a critical process for a US network of independent insurance agents.</li>
+          <li>Maintained and extended the marketplace where those agents reach insurance carriers, across the Go backend on Google Cloud and the Next.js interface.</li>
+        </ul>
       </div>
 
       <div class="entry">
-        <div>
+        <div class="title">
           <h3>Freelance Applied AI Engineer, <a href="https://socialpro.es">SocialPro<svg><use href="#i-ext" /></svg></a></h3>
-          <ul>
-            <li>Built the MCP gateway that connects Claude, ChatGPT and coding agents to the CRM of this gaming and esports agency, with OAuth 2.1, two-factor, permissions by role and human approval for sensitive changes.</li>
-            <li>Built the agency's internal agent platform on top of the CRM: agents work from CRM data under per-run budgets and risk-based policies, redact what they store and wait for a person's approval before any action with external effects.</li>
-            <li>Built and launched socialpro.es and did its SEO. Monthly Google impressions went from 155 to 18,700 and clicks from 16 to 285 between April and September 2026.</li>
-            <li>Built the brand portal and the first CRM of this gaming and esports agency, as its whole product team.</li>
-            <li>Delivered the complete website of Pirotecnia Elche, a fireworks shop and client of the agency, from design to deployment.</li>
-          </ul>
+          <div class="side">2025 - Ongoing · Spain</div>
         </div>
-        <div class="side">2025 - Ongoing<br />Spain</div>
+        <ul>
+          <li>Built the MCP gateway that connects Claude, ChatGPT and coding agents to the CRM of this gaming and esports agency, with OAuth 2.1, two-factor, permissions by role and human approval for sensitive changes.</li>
+          <li>Built the agency's internal agent platform on top of the CRM: agents work from CRM data under per-run budgets and risk-based policies, redact what they store and wait for a person's approval before any action with external effects.</li>
+          <li>Built and launched socialpro.es and did its SEO. Monthly Google impressions went from 155 to 18,700 and clicks from 16 to 285 between April and September 2026.</li>
+          <li>Built the brand portal and the first CRM of this gaming and esports agency, as its whole product team.</li>
+          <li>Delivered the complete website of Pirotecnia Elche, a fireworks shop and client of the agency, from design to deployment.</li>
+        </ul>
       </div>
 
       <div class="entry">
-        <div>
+        <div class="title">
           <h3>Freelance Applied AI Engineer, <a href="https://rechedev.cloud">RecheDev<svg><use href="#i-ext" /></svg></a></h3>
-          <ul>
-            <li>Took my own and client products from the first conversation to production as a one-person product practice, alongside the pharmacy until September 2025.</li>
-            <li>Created ClipHub, my own Windows app that turns a Counter-Strike 2 demo into an edited video. It has 100+ users after 130+ releases, and I share it with SocialPro.</li>
-            <li>Created Gravity Room, my own free and open source strength training app for web and mobile.</li>
-          </ul>
+          <div class="side">2021 - Ongoing · Palma, Spain</div>
         </div>
-        <div class="side">2021 - Ongoing<br />Palma, Spain</div>
+        <ul>
+          <li>Took my own and client products from the first conversation to production as a one-person product practice, alongside the pharmacy until September 2025.</li>
+          <li>Created ClipHub, my own Windows app that turns a Counter-Strike 2 demo into an edited video. It has 100+ users after 130+ releases, and I share it with SocialPro.</li>
+          <li>Created Gravity Room, my own free and open source strength training app for web and mobile.</li>
+        </ul>
       </div>
 
       <div class="entry">
-        <div>
+        <div class="title">
           <h3>Pharmacist, Farmacia Portals</h3>
-          <ul>
-            <li>Served customers with health problems face to face, often in difficult situations, and handled the whole sales process. Each customer was a different context, so I switched context constantly.</li>
-            <li>Decided which products to bring in and when, and how to sell them to different customer profiles.</li>
-            <li>Managed the database behind multi-warehouse stock and planned purchasing from stock and sales statistics.</li>
-          </ul>
+          <div class="side">10 years, to Sep 2025</div>
         </div>
-        <div class="side">10 years, to Sep 2025</div>
+        <ul>
+          <li>Served customers with health problems face to face, often in difficult situations, and handled the whole sales process. Each customer was a different context, so I switched context constantly.</li>
+          <li>Decided which products to bring in and when, and how to sell them to different customer profiles.</li>
+          <li>Managed the database behind multi-warehouse stock and planned purchasing from stock and sales statistics.</li>
+        </ul>
       </div>
 
       <h2>Projects</h2>
       <div class="entry">
-        <div>
+        <div class="title">
           <h3>Open source</h3>
-          <ul>
-            <li>Three fixes merged in the official Model Context Protocol TypeScript SDK (#1660, #1653, #1652) and one in advancedfx, the Counter-Strike 2 recording tool (#1194).</li>
-          </ul>
+          <div class="side">Merged PRs</div>
         </div>
-        <div class="side">Merged PRs</div>
+        <ul>
+          <li>Three fixes merged in the official Model Context Protocol TypeScript SDK (#1660, #1653, #1652) and one in advancedfx, the Counter-Strike 2 recording tool (#1194).</li>
+        </ul>
       </div>
       <div class="entry">
-        <div>
+        <div class="title">
           <h3><a href="https://cliphub.rechedev.cloud/">ClipHub<svg><use href="#i-ext" /></svg></a></h3>
-          <ul>
-            <li>Replaced manual recording and editing with one flow: the player loads a Counter-Strike 2 demo and gets an edited video of their best plays.</li>
-            <li>Shipped 130+ releases to 100+ users through in-app updates. Its MCP server lets Claude or ChatGPT run the app from a chat, with approval before anything that cannot be undone.</li>
-            <li>Ran the whole pipeline on the player's PC, so making a video uploads nothing.</li>
-          </ul>
+          <div class="side">Own product · Windows desktop</div>
         </div>
-        <div class="side">Own product<br />Windows desktop</div>
+        <ul>
+          <li>Replaced manual recording and editing with one flow: the player loads a Counter-Strike 2 demo and gets an edited video of their best plays.</li>
+          <li>Shipped 130+ releases to 100+ users through in-app updates. Its MCP server lets Claude or ChatGPT run the app from a chat, with approval before anything that cannot be undone.</li>
+          <li>Ran the whole pipeline on the player's PC, so making a video uploads nothing.</li>
+        </ul>
       </div>
       <div class="entry">
-        <div>
+        <div class="title">
           <h3><a href="https://gravityroom.app">Gravity Room<svg><use href="#i-ext" /></svg></a></h3>
-          <ul>
-            <li>Built a free, open source app with 18 strength programs that calculates the weights, sets and reps of every session.</li>
-            <li>Wrote one progression engine for web and mobile that raises the load after a completed session and adjusts the plan after a failed one.</li>
-          </ul>
+          <div class="side">Own product · Web and mobile</div>
         </div>
-        <div class="side">Own product<br />Web and mobile</div>
+        <ul>
+          <li>Built a free, open source app with 18 strength programs that calculates the weights, sets and reps of every session.</li>
+          <li>Wrote one progression engine for web and mobile that raises the load after a completed session and adjusts the plan after a failed one.</li>
+        </ul>
       </div>
       <div class="entry">
-        <div>
+        <div class="title">
           <h3><a href="https://pirotecniaelche.es">Piroboom<svg><use href="#i-ext" /></svg></a></h3>
-          <ul>
-            <li>Built the complete website of a fireworks shop in Elche, from the design and the content to the server it runs on.</li>
-            <li>Replaced an 82 MB PDF catalogue with a 16-page online reader that has search and zoom.</li>
-          </ul>
+          <div class="side">Client · Pirotecnia Elche</div>
         </div>
-        <div class="side">Client<br />Pirotecnia Elche</div>
+        <ul>
+          <li>Built the complete website of a fireworks shop in Elche, from the design and the content to the server it runs on.</li>
+          <li>Replaced an 82 MB PDF catalogue with a 16-page online reader that has search and zoom.</li>
+        </ul>
       </div>
       <div class="entry">
-        <div>
+        <div class="title">
           <h3><a href="https://berrus.app">Berrus<svg><use href="#i-ext" /></svg></a></h3>
-          <ul>
-            <li>Built the Discord notification service and the Windows desktop client of this browser role-playing game, and optimised its database queries and connections.</li>
-          </ul>
+          <div class="side">Client · Browser game</div>
         </div>
-        <div class="side">Client<br />Browser game</div>
+        <ul>
+          <li>Built the Discord notification service and the Windows desktop client of this browser role-playing game, and optimised its database queries and connections.</li>
+        </ul>
       </div>
       <div class="entry">
-        <div>
+        <div class="title">
           <h3><a href="https://github.com/rechedev9/honey-encryption-proxy">Honey Encryption Proxy<svg><use href="#i-ext" /></svg></a></h3>
-          <ul>
-            <li>Built a local proxy for Claude Code that swaps proprietary names in a prompt's code for stand-ins and restores them in the reply.</li>
-          </ul>
+          <div class="side">Developer tool</div>
         </div>
-        <div class="side">Developer tool</div>
+        <ul>
+          <li>Built a local proxy for Claude Code that swaps proprietary names in a prompt's code for stand-ins and restores them in the reply.</li>
+        </ul>
       </div>
       <div class="entry">
-        <div>
+        <div class="title">
           <h3><a href="https://github.com/rechedev9/riskforge">riskforge<svg><use href="#i-ext" /></svg></a></h3>
-          <ul>
-            <li>Built an insurance quote gateway that asks several carriers for a price in parallel, as a study project to learn the domain.</li>
-          </ul>
+          <div class="side">Portfolio</div>
         </div>
-        <div class="side">Portfolio</div>
+        <ul>
+          <li>Built an insurance quote gateway that asks several carriers for a price in parallel, as a study project to learn the domain.</li>
+        </ul>
       </div>
 
       <h2>Education</h2>
