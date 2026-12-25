@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { CONTACT, FLAGSHIP, PROFILE, PROJECTS } from '../data/portfolio';
+import { reportAction } from '../site-action';
 import { toggleTheme } from '../theme';
 
 type PaletteItem = {
@@ -8,6 +9,8 @@ type PaletteItem = {
   readonly label: string;
   readonly hint: string;
   readonly keywords?: string;
+  // Where the action leads, when it opens something.
+  readonly href?: string;
   readonly action: () => void;
 };
 
@@ -76,6 +79,7 @@ function CommandPaletteDialog({ onClose }: { readonly onClose: () => void }): Re
           label: `${project.name}: ${link.label}`,
           hint: 'project',
           keywords: `${project.kind} ${project.pitch}`,
+          href: link.href,
           action: () => window.open(link.href, '_blank', 'noopener,noreferrer'),
         })),
       ),
@@ -83,12 +87,14 @@ function CommandPaletteDialog({ onClose }: { readonly onClose: () => void }): Re
         id: 'github',
         label: 'Open GitHub',
         hint: 'link',
+        href: CONTACT.github,
         action: () => window.open(CONTACT.github, '_blank', 'noopener,noreferrer'),
       },
       {
         id: 'linkedin',
         label: 'Open LinkedIn',
         hint: 'link',
+        href: CONTACT.linkedin,
         action: () => window.open(CONTACT.linkedin, '_blank', 'noopener,noreferrer'),
       },
       {
@@ -96,6 +102,7 @@ function CommandPaletteDialog({ onClose }: { readonly onClose: () => void }): Re
         label: `Email ${CONTACT.email}`,
         hint: 'link',
         keywords: 'mail contact',
+        href: `mailto:${CONTACT.email}`,
         action: () => {
           window.location.href = `mailto:${CONTACT.email}`;
         },
@@ -105,6 +112,7 @@ function CommandPaletteDialog({ onClose }: { readonly onClose: () => void }): Re
         label: 'View CV',
         hint: 'link',
         keywords: 'resume curriculum',
+        href: CONTACT.cvPage,
         action: () => {
           window.location.href = CONTACT.cvPage;
         },
@@ -114,6 +122,7 @@ function CommandPaletteDialog({ onClose }: { readonly onClose: () => void }): Re
         label: 'Download CV',
         hint: 'link',
         keywords: 'resume pdf',
+        href: CONTACT.cv,
         action: () => {
           const a = document.createElement('a');
           a.href = CONTACT.cv;
@@ -141,6 +150,8 @@ function CommandPaletteDialog({ onClose }: { readonly onClose: () => void }): Re
     });
   }, [items, query]);
 
+  useEffect(() => reportAction({ name: 'palette-open' }), []);
+
   useEffect(() => {
     const t = window.setTimeout(() => inputRef.current?.focus(), 0);
     const onKey = (e: KeyboardEvent): void => {
@@ -163,6 +174,7 @@ function CommandPaletteDialog({ onClose }: { readonly onClose: () => void }): Re
 
   const runItem = useCallback(
     (item: PaletteItem): void => {
+      if (item.href) reportAction({ href: item.href });
       item.action();
       onClose();
     },

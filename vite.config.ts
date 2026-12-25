@@ -1,51 +1,11 @@
 import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { createServer, defineConfig, loadEnv } from 'vite'
+import { createServer, defineConfig } from 'vite'
 import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { umamiAnalytics } from './analytics-plugin'
 import { blog, draftsInBuild, loadPosts } from './blog-plugin'
-
-function readNonEmpty(value: string | undefined): string {
-  return value?.trim() ?? ''
-}
-
-function isHttpUrl(value: string): boolean {
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' || url.protocol === 'http:'
-  } catch {
-    return false
-  }
-}
-
-// Injects the Umami tracker only when both Vite env vars are set, so local builds stay silent.
-function umamiAnalytics(): Plugin {
-  let websiteId = ''
-  let scriptUrl = ''
-  return {
-    name: 'umami-analytics',
-    configResolved(config) {
-      const env = loadEnv(config.mode, config.envDir, 'VITE_')
-      websiteId = readNonEmpty(env.VITE_UMAMI_WEBSITE_ID)
-      scriptUrl = readNonEmpty(env.VITE_UMAMI_SCRIPT_URL)
-    },
-    transformIndexHtml() {
-      if (websiteId === '' || scriptUrl === '' || !isHttpUrl(scriptUrl)) return
-      return [
-        {
-          tag: 'script',
-          attrs: {
-            defer: true,
-            src: scriptUrl,
-            'data-website-id': websiteId,
-          },
-          injectTo: 'head',
-        },
-      ]
-    },
-  }
-}
 
 const ROOT = '<div id="root"></div>'
 
@@ -111,5 +71,5 @@ function prerenderHome(): Plugin {
 
 export default defineConfig({
   define: { __BLOG_LIVE__: JSON.stringify(loadPosts(draftsInBuild()).length > 0) },
-  plugins: [react(), tailwindcss(), umamiAnalytics(), prerenderHome(), blog()],
+  plugins: [react(), tailwindcss(), prerenderHome(), blog(), umamiAnalytics()],
 })
